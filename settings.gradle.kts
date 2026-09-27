@@ -3,3 +3,6 @@ plugins {
 }
 
 rootProject.name = "forgery"
+
+include("forgery-api")
+include("forgery-jodist")
