@@ -1,0 +1,156 @@
+package cc.asylum.forgery.jodist.render;
+
+import cc.asylum.forgery.expr.ArrayGetExpr;
+import cc.asylum.forgery.expr.BinaryExpr;
+import cc.asylum.forgery.expr.CastExpr;
+import cc.asylum.forgery.expr.ClassLitExpr;
+import cc.asylum.forgery.expr.Expr;
+import cc.asylum.forgery.expr.FieldExpr;
+import cc.asylum.forgery.expr.InstanceOfExpr;
+import cc.asylum.forgery.expr.InvokeExpr;
+import cc.asylum.forgery.expr.InvokeStaticExpr;
+import cc.asylum.forgery.expr.LambdaExpr;
+import cc.asylum.forgery.expr.LiteralExpr;
+import cc.asylum.forgery.expr.LocalExpr;
+import cc.asylum.forgery.expr.MethodRefExpr;
+import cc.asylum.forgery.expr.NewArrayExpr;
+import cc.asylum.forgery.expr.NewExpr;
+import cc.asylum.forgery.expr.NullExpr;
+import cc.asylum.forgery.expr.ParamExpr;
+import cc.asylum.forgery.expr.StaticFieldExpr;
+import cc.asylum.forgery.expr.StringConcatExpr;
+import cc.asylum.forgery.expr.SuperExpr;
+import cc.asylum.forgery.expr.SwitchExpr;
+import cc.asylum.forgery.expr.TernaryExpr;
+import cc.asylum.forgery.expr.ThisExpr;
+import cc.asylum.forgery.expr.UnaryExpr;
+import cc.asylum.forgery.stmt.Stmt;
+import com.io7m.jodist.CodeBlock;
+
+import java.util.List;
+
+public final class ExprRenderer {
+
+  private ExprRenderer() {
+  }
+
+  public static CodeBlock render(final Expr expr) {
+    return switch (expr) {
+      case LiteralExpr literal -> literal(literal);
+      case NullExpr _ -> CodeBlock.of("null");
+      case ThisExpr _ -> CodeBlock.of("this");
+      case SuperExpr _ -> CodeBlock.of("super");
+      case ClassLitExpr classLit -> CodeBlock.of("$T.class", TypeNames.of(classLit.type()));
+      case FieldExpr field -> CodeBlock.of("$L.$L", render(field.receiver()), field.name());
+      case StaticFieldExpr field -> CodeBlock.of("$T.$L", TypeNames.of(field.owner()), field.name());
+      case ArrayGetExpr arrayGet -> CodeBlock.of("$L[$L]", render(arrayGet.array()), render(arrayGet.index()));
+      case InvokeExpr invoke -> call(render(invoke.receiver()), invoke.name(), invoke.arguments());
+      case InvokeStaticExpr invoke -> call(CodeBlock.of("$T", TypeNames.of(invoke.owner())), invoke.name(), invoke.arguments());
+      case NewExpr newExpr -> {
+        final CodeBlock.Builder builder = CodeBlock.builder().add("new $T(", TypeNames.of(newExpr.type()));
+        args(builder, newExpr.arguments());
+        yield builder.add(")").build();
+      }
+
+      case NewArrayExpr newArray -> newArray(newArray);
+      case CastExpr cast -> CodeBlock.of("($T) $L", TypeNames.of(cast.type()), render(cast.value()));
+      case InstanceOfExpr instanceOf -> instanceOf(instanceOf);
+      case LambdaExpr lambda -> lambda(lambda);
+      case MethodRefExpr methodRef -> methodRef(methodRef);
+      case SwitchExpr switchExpr -> StmtRenderer.switchExpr(switchExpr);
+      case TernaryExpr ternary -> CodeBlock.of("($L ? $L : $L)", render(ternary.condition()), render(ternary.thenExpr()), render(ternary.elseExpr()));
+      case BinaryExpr binary -> CodeBlock.of("($L $L $L)", render(binary.left()), binary.op().symbol(), render(binary.right()));
+      case UnaryExpr unary -> CodeBlock.of("($L$L)", unary.op().symbol(), render(unary.operand()));
+      case LocalExpr local -> CodeBlock.of("$L", local.name());
+      case ParamExpr param -> CodeBlock.of("$L", param.name());
+      case StringConcatExpr concat -> CodeBlock.of("($L + $L)", render(concat.left()), render(concat.right()));
+    };
+  }
+
+  private static CodeBlock literal(final LiteralExpr literal) {
+    final Object value = literal.value();
+    if (literal.textBlock() && value instanceof String text) {
+      return Literals.textBlock(text);
+    }
+    return Literals.of(value);
+  }
+
+  private static CodeBlock call(final CodeBlock target, final String name, final List<Expr> arguments) {
+    final CodeBlock.Builder builder = CodeBlock.builder().add("$L.$L(", target, name);
+    args(builder, arguments);
+
+    return builder.add(")").build();
+  }
+
+  static void args(final CodeBlock.Builder builder, final List<Expr> arguments) {
+    for (int i = 0; i < arguments.size(); i++) {
+      if (i > 0) {
+        builder.add(", ");
+      }
+
+      builder.add(render(arguments.get(i)));
+    }
+  }
+
+  private static CodeBlock newArray(final NewArrayExpr newArray) {
+    if (newArray.size() != null) {
+      return CodeBlock.of("new $T[$L]", TypeNames.of(newArray.component()), render(newArray.size()));
+    }
+
+    final CodeBlock.Builder builder = CodeBlock.builder().add("new $T[] {", TypeNames.of(newArray.component()));
+    args(builder, newArray.values());
+
+    return builder.add("}").build();
+  }
+
+  private static CodeBlock instanceOf(final InstanceOfExpr instanceOf) {
+    if (instanceOf.binding() == null) {
+      return CodeBlock.of("($L instanceof $T)", render(instanceOf.value()), TypeNames.of(instanceOf.type()));
+    }
+
+    return CodeBlock.of(
+      "($L instanceof $T $L)",
+      render(instanceOf.value()),
+      TypeNames.of(instanceOf.type()),
+      instanceOf.binding()
+    );
+  }
+
+  private static CodeBlock lambda(final LambdaExpr lambda) {
+    final CodeBlock.Builder builder = CodeBlock.builder();
+    if (lambda.parameters().size() == 1) {
+      builder.add("$L -> ", lambda.parameters().getFirst());
+    } else {
+      builder.add("(");
+
+      for (int i = 0; i < lambda.parameters().size(); i++) {
+        if (i > 0) {
+          builder.add(", ");
+        }
+
+        builder.add("$L", lambda.parameters().get(i));
+      }
+
+      builder.add(") -> ");
+    }
+    if (lambda.expressionBody() != null) {
+      return builder.add(render(lambda.expressionBody())).build();
+    }
+
+    builder.add("{\n").indent();
+
+    for (final Stmt stmt : lambda.blockBody()) {
+      builder.add(StmtRenderer.render(stmt));
+    }
+
+    return builder.unindent().add("}").build();
+  }
+
+  private static CodeBlock methodRef(final MethodRefExpr methodRef) {
+    if (methodRef.receiver() != null) {
+      return CodeBlock.of("$L::$L", render(methodRef.receiver()), methodRef.name());
+    }
+
+    return CodeBlock.of("$T::$L", TypeNames.of(methodRef.owner()), methodRef.name());
+  }
+}
