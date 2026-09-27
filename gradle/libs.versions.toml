@@ -1,0 +1,7 @@
+[versions]
+junit = "4.13.2"
+jodist = "2.0.1"
+
+[libraries]
+junit = { module = "junit:junit", version.ref = "junit" }
+jodist = { module = "com.io7m.jodist:com.io7m.jodist.core", version.ref = "jodist"}
