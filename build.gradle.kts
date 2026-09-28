@@ -30,7 +30,7 @@ subprojects {
         }
         repositories {
             maven {
-                name = "iridium"
+                name = "releases"
                 url = uri("https://maven.iridium4j.io")
                 credentials(PasswordCredentials::class)
             }
