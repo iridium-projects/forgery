@@ -15,5 +15,5 @@ jobs:
       - run: ./gradlew --no-daemon build -PreleaseVersion="${GITHUB_REF_NAME#release/}"
       - run: ./gradlew --no-daemon publish -PreleaseVersion="${GITHUB_REF_NAME#release/}"
         env:
-          ORG_GRADLE_PROJECT_iridiumUsername: ${{ secrets.MAVEN_USER }}
-          ORG_GRADLE_PROJECT_iridiumPassword: ${{ secrets.MAVEN_TOKEN }}
+          ORG_GRADLE_PROJECT_releasesUsername: ${{ secrets.MAVEN_USER }}
+          ORG_GRADLE_PROJECT_releasesPassword: ${{ secrets.MAVEN_TOKEN }}
