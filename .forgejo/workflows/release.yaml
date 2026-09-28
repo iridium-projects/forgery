@@ -5,7 +5,7 @@ on:
 
 jobs:
   release:
-    runs-on: medium@actions-tiny.aburayama.m.codeberg.org
+    runs-on: codeberg-small
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v4
