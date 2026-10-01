@@ -32,6 +32,7 @@ class RecordSealedTest {
         });
       });
     });
+
     final String source = new JodistBackend().render(file);
     assertTrue(source.contains("sealed interface Shape"));
     assertTrue(source.contains("permits"));

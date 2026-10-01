@@ -39,3 +39,5 @@ limbo/src/main/java/club/revived/limbo/LimboManager.java
 
 # Ignore Gradle build output directory
 build
+.project
+.settings/
