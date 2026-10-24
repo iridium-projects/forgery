@@ -8,6 +8,12 @@ subprojects {
     apply(plugin = "maven-publish")
 
     repositories {
+        maven {
+            url = uri("https://nexus.int.yyuh.de/repository/maven-public")
+        }
+        maven {
+            url = uri("https://nexus.int.yyuh.de/repository/maven-snapshots")
+        }
         mavenCentral()
     }
 
@@ -30,8 +36,14 @@ subprojects {
         }
         repositories {
             maven {
-                name = "releases"
-                url = uri("https://maven.iridium4j.io/releases")
+                name = "nexus"
+                url = uri(
+                    if (version.toString().endsWith("-SNAPSHOT")) {
+                        "https://nexus.int.yyuh.de/repository/maven-snapshots"
+                    } else {
+                        "https://nexus.int.yyuh.de/repository/maven-releases"
+                    },
+                )
                 credentials(PasswordCredentials::class)
             }
         }
