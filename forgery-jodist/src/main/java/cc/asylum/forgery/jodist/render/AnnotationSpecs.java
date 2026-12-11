@@ -8,11 +8,20 @@ import com.io7m.jodist.ClassName;
 import com.io7m.jodist.CodeBlock;
 import java.util.Map;
 
+/**
+ * Converts model annotation uses into Jodist annotation specs.
+ */
 public final class AnnotationSpecs {
 
   private AnnotationSpecs() {
   }
 
+  /**
+   * Creates a Jodist annotation spec from a model annotation use.
+   *
+   * @param use the annotation use to convert
+   * @return the equivalent Jodist annotation spec
+   */
   public static AnnotationSpec of(final AnnotationUse use) {
     final AnnotationSpec.Builder builder = AnnotationSpec.builder(className(use.type()));
 

@@ -17,11 +17,20 @@ import com.io7m.jodist.TypeVariableName;
 import com.io7m.jodist.WildcardTypeName;
 import java.util.List;
 
+/**
+ * Converts model type references into Jodist type names.
+ */
 public final class TypeNames {
 
   private TypeNames() {
   }
 
+  /**
+   * Converts a type reference to a Jodist type name.
+   *
+   * @param type the type reference
+   * @return the corresponding Jodist type name
+   */
   public static TypeName of(final TypeRef type) {
     return switch (type) {
       case PrimitiveRef primitive -> primitive(primitive);
@@ -36,6 +45,12 @@ public final class TypeNames {
     };
   }
 
+  /**
+   * Converts a class reference to a Jodist class name.
+   *
+   * @param ref the class reference
+   * @return the corresponding Jodist class name
+   */
   public static ClassName className(final ClassRef ref) {
     final List<String> names = ref.simpleNames();
     if (names.size() == 1) {

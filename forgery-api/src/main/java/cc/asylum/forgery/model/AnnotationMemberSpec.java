@@ -7,6 +7,16 @@ import java.util.Optional;
 import java.util.Set;
 import javax.lang.model.element.Modifier;
 
+/**
+ * Immutable model of an annotation type member.
+ *
+ * @param name the member name
+ * @param type the member type
+ * @param modifiers the member modifiers
+ * @param annotations the annotations on the member
+ * @param javadoc the optional Javadoc
+ * @param defaultValue the optional default value expression
+ */
 public record AnnotationMemberSpec(
     String name,
     TypeRef type,
@@ -16,6 +26,9 @@ public record AnnotationMemberSpec(
     Optional<Expr> defaultValue
 ) {
 
+  /**
+   * Creates an annotation member, validating the name and copying collections.
+   */
   public AnnotationMemberSpec {
     name = Names.requireIdentifier(name);
     Objects.requireNonNull(type, "type");

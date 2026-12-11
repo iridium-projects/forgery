@@ -1,5 +1,6 @@
 package cc.asylum.forgery.expr;
 
+/** The set of binary operators supported by {@link BinaryExpr}. */
 public enum BinaryOp {
   EQ("=="),
   NE("!="),
@@ -27,6 +28,7 @@ public enum BinaryOp {
     this.symbol = symbol;
   }
 
+  /** Returns the Java source symbol for this operator. */
   public String symbol() {
     return this.symbol;
   }

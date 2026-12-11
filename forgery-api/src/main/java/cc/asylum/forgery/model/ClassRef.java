@@ -4,11 +4,23 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * A reference to a declared class, represented by its package and the chain of
+ * simple names from the top-level type down to the nested type.
+ *
+ * @param packageName the package name, possibly empty for the default package
+ * @param simpleNames the simple names of the enclosing and nested types
+ */
 public record ClassRef(String packageName, List<String> simpleNames) implements TypeRef {
 
+  /** A reference to {@link Object}. */
   public static final ClassRef OBJECT = ClassRef.of(Object.class);
+  /** A reference to {@link String}. */
   public static final ClassRef STRING = ClassRef.of(String.class);
 
+  /**
+   * Creates a class reference, validating the package and simple names.
+   */
   public ClassRef {
     packageName = Names.requirePackage(packageName);
     simpleNames = List.copyOf(Objects.requireNonNull(simpleNames, "simpleNames"));
@@ -20,6 +32,13 @@ public record ClassRef(String packageName, List<String> simpleNames) implements 
     }
   }
 
+  /**
+   * Creates a class reference from a reflective class.
+   *
+   * @param type the class to reference
+   * @return a class reference for the given type
+   * @throws IllegalArgumentException if the type is primitive or an array
+   */
   public static ClassRef of(final Class<?> type) {
     Objects.requireNonNull(type, "type");
     if (type.isPrimitive() || type.isArray()) {
@@ -38,6 +57,12 @@ public record ClassRef(String packageName, List<String> simpleNames) implements 
     throw new IllegalStateException("unreachable");
   }
 
+  /**
+   * Parses a fully qualified class name into a reference.
+   *
+   * @param name the fully qualified class name
+   * @return the parsed class reference
+   */
   public static ClassRef of(final String name) {
     Objects.requireNonNull(name, "name");
     if (name.isEmpty()) {
@@ -58,10 +83,20 @@ public record ClassRef(String packageName, List<String> simpleNames) implements 
     return new ClassRef(packageName, List.of(parts).subList(firstSimple, parts.length));
   }
 
+  /**
+   * Returns the simple name of the referenced type.
+   *
+   * @return the innermost simple name
+   */
   public String simpleName() {
     return this.simpleNames.getLast();
   }
 
+  /**
+   * Returns the canonical name, including the package when present.
+   *
+   * @return the canonical class name
+   */
   public String canonicalName() {
     final String joined = String.join(".", this.simpleNames);
     if (this.packageName.isEmpty()) {
@@ -70,6 +105,12 @@ public record ClassRef(String packageName, List<String> simpleNames) implements 
     return this.packageName + "." + joined;
   }
 
+  /**
+   * Returns a reference to a nested type of this type.
+   *
+   * @param name the nested type simple name
+   * @return a new class reference for the nested type
+   */
   public ClassRef nested(final String name) {
     Names.requireIdentifier(name);
     final List<String> names = new ArrayList<>(this.simpleNames);

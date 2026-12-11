@@ -3,6 +3,12 @@ package cc.asylum.forgery.model;
 import java.util.Objects;
 import java.util.Set;
 
+/**
+ * Validation helpers for Java identifiers, package names and method names.
+ *
+ * <p>These methods reject empty, malformed or reserved names before they reach
+ * a renderer.
+ */
 public final class Names {
 
   private static final Set<String> KEYWORDS = Set.of(
@@ -18,6 +24,14 @@ public final class Names {
   private Names() {
   }
 
+  /**
+   * Validates and returns a Java identifier.
+   *
+   * @param name the candidate name
+   * @return the validated name
+   * @throws IllegalArgumentException if the name is not a valid identifier or
+   *     is a reserved keyword
+   */
   public static String requireIdentifier(final String name) {
     Objects.requireNonNull(name, "name");
     if (!isIdentifier(name) || KEYWORDS.contains(name)) {
@@ -26,6 +40,13 @@ public final class Names {
     return name;
   }
 
+  /**
+   * Validates a Java identifier, allowing {@code null}.
+   *
+   * @param name the candidate name, or {@code null}
+   * @return the validated name, or {@code null}
+   * @throws IllegalArgumentException if a non-null name is invalid
+   */
   public static String requireIdentifierOrNull(final String name) {
     if (name == null) {
       return null;
@@ -33,6 +54,13 @@ public final class Names {
     return requireIdentifier(name);
   }
 
+  /**
+   * Validates a dotted package name.
+   *
+   * @param packageName the package name, possibly empty
+   * @return the validated package name
+   * @throws IllegalArgumentException if the package name is malformed
+   */
   public static String requirePackage(final String packageName) {
     Objects.requireNonNull(packageName, "packageName");
     if (packageName.isEmpty()) {
@@ -53,6 +81,14 @@ public final class Names {
     return packageName;
   }
 
+  /**
+   * Validates a method name, allowing {@code <init>} for constructors.
+   *
+   * @param name the method name
+   * @param constructor whether {@code <init>} is permitted
+   * @return the validated name
+   * @throws IllegalArgumentException if the name is invalid
+   */
   public static String requireMethodName(final String name, final boolean constructor) {
     Objects.requireNonNull(name, "name");
     if (constructor && "<init>".equals(name)) {
@@ -61,6 +97,13 @@ public final class Names {
     return requireIdentifier(name);
   }
 
+  /**
+   * Validates a method reference name, allowing {@code new}.
+   *
+   * @param name the method reference name
+   * @return the validated name
+   * @throws IllegalArgumentException if the name is invalid
+   */
   public static String requireMethodRefName(final String name) {
     Objects.requireNonNull(name, "name");
     if ("new".equals(name)) {
@@ -69,6 +112,13 @@ public final class Names {
     return requireIdentifier(name);
   }
 
+  /**
+   * Validates a static import member name, allowing {@code *}.
+   *
+   * @param member the member name
+   * @return the validated name
+   * @throws IllegalArgumentException if the name is invalid
+   */
   public static String requireStaticImportMember(final String member) {
     Objects.requireNonNull(member, "member");
     if ("*".equals(member)) {
@@ -77,6 +127,12 @@ public final class Names {
     return requireIdentifier(member);
   }
 
+  /**
+   * Tests whether the given text is a syntactically valid Java identifier.
+   *
+   * @param name the candidate text
+   * @return {@code true} if the text is a valid identifier
+   */
   public static boolean isIdentifier(final String name) {
     if (name.isEmpty()) {
       return false;

@@ -29,11 +29,20 @@ import com.io7m.jodist.CodeBlock;
 
 import java.util.List;
 
+/**
+ * Renders expression models as Jodist code blocks.
+ */
 public final class ExprRenderer {
 
   private ExprRenderer() {
   }
 
+  /**
+   * Renders an expression to a Jodist code block.
+   *
+   * @param expr the expression to render
+   * @return the rendered code block
+   */
   public static CodeBlock render(final Expr expr) {
     return switch (expr) {
       case LiteralExpr literal -> literal(literal);

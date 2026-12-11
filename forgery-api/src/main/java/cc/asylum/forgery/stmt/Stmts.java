@@ -3,11 +3,21 @@ package cc.asylum.forgery.stmt;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Utilities for producing deeply immutable statement trees.
+ */
 public final class Stmts {
 
   private Stmts() {
   }
 
+  /**
+   * Returns an immutable list in which every statement (and nested body) has
+   * been frozen.
+   *
+   * @param statements the statements to freeze
+   * @return an immutable, deeply frozen list
+   */
   public static List<Stmt> freeze(final List<Stmt> statements) {
     final List<Stmt> frozen = new ArrayList<>(statements.size());
     for (final Stmt stmt : statements) {
@@ -16,6 +26,15 @@ public final class Stmts {
     return List.copyOf(frozen);
   }
 
+  /**
+   * Returns a deeply frozen copy of the given statement.
+   *
+   * <p>Compound statements are rebuilt with immutable child lists; leaf
+   * statements are returned as-is.
+   *
+   * @param stmt the statement to freeze
+   * @return the frozen statement
+   */
   public static Stmt freeze(final Stmt stmt) {
     if (stmt instanceof IfStmt ifStmt) {
       return new IfStmt(

@@ -17,11 +17,20 @@ import com.io7m.jodist.CodeBlock;
 import com.io7m.jodist.TypeSpec;
 import java.util.List;
 
+/**
+ * Converts a type declaration model into a Jodist type spec.
+ */
 public final class TypeRenderer {
 
   private TypeRenderer() {
   }
 
+  /**
+   * Renders a type declaration, including its members and nested types.
+   *
+   * @param decl the type declaration model
+   * @return the Jodist type spec
+   */
   public static TypeSpec render(final TypeDecl decl) {
     final TypeSpec.Builder builder = builderFor(decl);
     builder.addModifiers(Mods.array(decl.modifiers()));

@@ -7,6 +7,16 @@ import java.util.Optional;
 import java.util.Set;
 import javax.lang.model.element.Modifier;
 
+/**
+ * Immutable model of a field declaration.
+ *
+ * @param name the field name
+ * @param type the field type
+ * @param modifiers the field modifiers
+ * @param annotations the annotations on the field
+ * @param javadoc the optional Javadoc
+ * @param initializer the optional initializer expression
+ */
 public record FieldSpec(
     String name,
     TypeRef type,
@@ -16,6 +26,9 @@ public record FieldSpec(
     Optional<Expr> initializer
 ) {
 
+  /**
+   * Creates a field declaration, validating the name and copying collections.
+   */
   public FieldSpec {
     name = Names.requireIdentifier(name);
     Objects.requireNonNull(type, "type");

@@ -5,6 +5,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+/**
+ * A fluent chain for adding {@code else if} and {@code else} clauses to an
+ * {@code if} statement created by {@link Block#if_}.
+ *
+ * <p>Each mutator rewrites the originating statement in place, so the chain
+ * reflects subsequent calls.
+ */
 public final class IfChain {
 
   private final List<Stmt> statements;
@@ -27,17 +34,20 @@ public final class IfChain {
     this.replace();
   }
 
+  /** Adds an {@code else if} clause with the given condition and body. */
   public IfChain elseIf(final Expr condition, final Consumer<Block> body) {
     this.elseIfs.add(new IfStmt.ElseIf(condition, Block.consume(body).statements()));
     this.replace();
     return this;
   }
 
+  /** Adds a final {@code else} clause with the given body. */
   public void else_(final Consumer<Block> body) {
     this.elseBranch = Block.consume(body).statements();
     this.replace();
   }
 
+  /** Returns an immutable snapshot of the resulting {@link IfStmt}. */
   public IfStmt freeze() {
     return new IfStmt(this.condition, this.thenBranch, this.elseIfs, this.elseBranch);
   }

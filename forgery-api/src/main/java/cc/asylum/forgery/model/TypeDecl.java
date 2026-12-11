@@ -7,6 +7,27 @@ import java.util.Optional;
 import java.util.Set;
 import javax.lang.model.element.Modifier;
 
+/**
+ * Immutable model of a Java type declaration.
+ *
+ * @param kind the declaration kind
+ * @param name the type name
+ * @param modifiers the type modifiers
+ * @param annotations the annotations on the type
+ * @param javadoc the optional Javadoc
+ * @param typeVariables the type variable declarations
+ * @param superclass the optional superclass
+ * @param superinterfaces the implemented or extended interfaces
+ * @param permitted the permitted subtypes for a sealed type
+ * @param fields the field declarations
+ * @param methods the method declarations
+ * @param recordComponents the record components
+ * @param enumConstants the enum constants
+ * @param annotationMembers the annotation members
+ * @param nested the nested type declarations
+ * @param staticInitializer the static initializer statements
+ * @param instanceInitializer the instance initializer statements
+ */
 public record TypeDecl(
     TypeKind kind,
     String name,
@@ -27,6 +48,9 @@ public record TypeDecl(
     List<Stmt> instanceInitializer
 ) {
 
+  /**
+   * Creates a type declaration, validating names and copying collections.
+   */
   public TypeDecl {
     Objects.requireNonNull(kind, "kind");
     name = Names.requireIdentifier(name);
@@ -47,6 +71,11 @@ public record TypeDecl(
     instanceInitializer = List.copyOf(Objects.requireNonNull(instanceInitializer, "instanceInitializer"));
   }
 
+  /**
+   * Returns this declaration as a type reference.
+   *
+   * @return a class reference for this type's name
+   */
   public TypeRef asType() {
     return ClassRef.of(this.name);
   }

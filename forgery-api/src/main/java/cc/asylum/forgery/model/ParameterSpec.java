@@ -5,6 +5,15 @@ import java.util.Objects;
 import java.util.Set;
 import javax.lang.model.element.Modifier;
 
+/**
+ * Immutable model of a method or constructor parameter.
+ *
+ * @param name the parameter name
+ * @param type the parameter type
+ * @param modifiers the parameter modifiers
+ * @param annotations the annotations on the parameter
+ * @param varargs whether the parameter is variadic
+ */
 public record ParameterSpec(
     String name,
     TypeRef type,
@@ -13,6 +22,10 @@ public record ParameterSpec(
     boolean varargs
 ) {
 
+  /**
+   * Creates a parameter declaration, validating the name and copying
+   * collections.
+   */
   public ParameterSpec {
     name = Names.requireIdentifier(name);
     Objects.requireNonNull(type, "type");

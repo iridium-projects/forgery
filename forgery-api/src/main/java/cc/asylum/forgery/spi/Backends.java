@@ -5,20 +5,44 @@ import java.util.List;
 import java.util.Objects;
 import java.util.ServiceLoader;
 
+/**
+ * Locates {@link JavaSourceBackend} implementations via {@link ServiceLoader}.
+ */
 public final class Backends {
 
   private Backends() {
   }
 
+  /**
+   * Loads the sole backend on the classpath.
+   *
+   * @return the discovered backend
+   * @throws IllegalStateException if zero or multiple backends are found
+   */
   public static JavaSourceBackend load() {
     return load(classLoader());
   }
 
+  /**
+   * Loads the backend with the given id.
+   *
+   * @param id the backend identifier
+   * @return the matching backend
+   * @throws IllegalStateException if no backend or more than one matches
+   */
   public static JavaSourceBackend load(final String id) {
     Objects.requireNonNull(id, "id");
     return load(id, classLoader());
   }
 
+  /**
+   * Loads the backend with the given id using a specific class loader.
+   *
+   * @param id the backend identifier
+   * @param classLoader the loader used to discover services
+   * @return the matching backend
+   * @throws IllegalStateException if no backend or more than one matches
+   */
   public static JavaSourceBackend load(final String id, final ClassLoader classLoader) {
     Objects.requireNonNull(id, "id");
     Objects.requireNonNull(classLoader, "classLoader");
@@ -38,6 +62,13 @@ public final class Backends {
     return found.getFirst();
   }
 
+  /**
+   * Loads the sole backend visible to the given class loader.
+   *
+   * @param classLoader the loader used to discover services
+   * @return the discovered backend
+   * @throws IllegalStateException if zero or multiple backends are found
+   */
   public static JavaSourceBackend load(final ClassLoader classLoader) {
     Objects.requireNonNull(classLoader, "classLoader");
 

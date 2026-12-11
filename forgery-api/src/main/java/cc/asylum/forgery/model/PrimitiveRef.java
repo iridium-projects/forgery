@@ -2,18 +2,37 @@ package cc.asylum.forgery.model;
 
 import java.util.Objects;
 
+/**
+ * A primitive type reference such as {@code int} or {@code void}.
+ *
+ * @param name the primitive name
+ */
 public record PrimitiveRef(String name) implements TypeRef {
 
+  /** The {@code void} primitive. */
   public static final PrimitiveRef VOID = new PrimitiveRef("void");
+  /** The {@code boolean} primitive. */
   public static final PrimitiveRef BOOLEAN = new PrimitiveRef("boolean");
+  /** The {@code byte} primitive. */
   public static final PrimitiveRef BYTE = new PrimitiveRef("byte");
+  /** The {@code short} primitive. */
   public static final PrimitiveRef SHORT = new PrimitiveRef("short");
+  /** The {@code int} primitive. */
   public static final PrimitiveRef INT = new PrimitiveRef("int");
+  /** The {@code long} primitive. */
   public static final PrimitiveRef LONG = new PrimitiveRef("long");
+  /** The {@code char} primitive. */
   public static final PrimitiveRef CHAR = new PrimitiveRef("char");
+  /** The {@code float} primitive. */
   public static final PrimitiveRef FLOAT = new PrimitiveRef("float");
+  /** The {@code double} primitive. */
   public static final PrimitiveRef DOUBLE = new PrimitiveRef("double");
 
+  /**
+   * Creates a primitive reference, validating the primitive name.
+   *
+   * @throws IllegalArgumentException if the name is not a Java primitive
+   */
   public PrimitiveRef {
     Objects.requireNonNull(name, "name");
     if (!name.equals("void") && !name.equals("boolean") && !name.equals("byte") && !name.equals("short")
@@ -63,6 +82,11 @@ public record PrimitiveRef(String name) implements TypeRef {
     throw new IllegalArgumentException("not a primitive: " + type);
   }
 
+  /**
+   * Returns the boxed counterpart of this primitive type.
+   *
+   * @return a class reference to the wrapper type
+   */
   public TypeRef boxed() {
     return switch (this.name) {
       case "void" -> TypeRef.of(Void.class);

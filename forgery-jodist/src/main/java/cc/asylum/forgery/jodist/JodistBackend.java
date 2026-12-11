@@ -10,13 +10,30 @@ import java.util.List;
 import java.util.Objects;
 import javax.annotation.processing.Filer;
 
+/**
+ * {@link JavaSourceBackend} implementation that renders Forgery models with
+ * Jodist.
+ *
+ * <p>The backend is stateless and safe to reuse across threads.
+ */
 public final class JodistBackend implements JavaSourceBackend {
 
+  /**
+   * Returns the backend identifier {@code "jodist"}.
+   *
+   * @return the backend id
+   */
   @Override
   public String id() {
     return "jodist";
   }
 
+  /**
+   * Renders the source file to a Java source string.
+   *
+   * @param file the source file model
+   * @return the rendered Java source
+   */
   @Override
   public String render(final SourceFile file) {
     final List<JavaFile> javaFiles = JavaFileRenderer.render(file);
@@ -36,12 +53,26 @@ public final class JodistBackend implements JavaSourceBackend {
     return builder.toString();
   }
 
+  /**
+   * Renders the source file to the given appendable.
+   *
+   * @param file the source file model
+   * @param out the destination appendable
+   * @throws IOException if writing to the appendable fails
+   */
   @Override
   public void write(final SourceFile file, final Appendable out) throws IOException {
     Objects.requireNonNull(out, "out");
     out.append(this.render(file));
   }
 
+  /**
+   * Writes the rendered types beneath the given directory.
+   *
+   * @param file the source file model
+   * @param directory the target root directory
+   * @throws IOException if a target path escapes the root or writing fails
+   */
   @Override
   public void write(final SourceFile file, final Path directory) throws IOException {
     Objects.requireNonNull(directory, "directory");
@@ -55,6 +86,13 @@ public final class JodistBackend implements JavaSourceBackend {
     }
   }
 
+  /**
+   * Writes the rendered types through the annotation processing filer.
+   *
+   * @param file the source file model
+   * @param filer the filer to write to
+   * @throws IOException if writing fails
+   */
   @Override
   public void write(final SourceFile file, final Filer filer) throws IOException {
     Objects.requireNonNull(filer, "filer");

@@ -1,5 +1,6 @@
 package cc.asylum.forgery.expr;
 
+/** The set of unary operators supported by {@link UnaryExpr}. */
 public enum UnaryOp {
   NOT("!"),
   NEGATE("-"),
@@ -11,6 +12,7 @@ public enum UnaryOp {
     this.symbol = symbol;
   }
 
+  /** Returns the Java source symbol for this operator. */
   public String symbol() {
     return this.symbol;
   }

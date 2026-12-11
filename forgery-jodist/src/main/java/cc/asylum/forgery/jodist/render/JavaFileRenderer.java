@@ -10,11 +10,20 @@ import com.io7m.jodist.JavaFile;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Converts a Forgery {@link SourceFile} model into Jodist Java files.
+ */
 public final class JavaFileRenderer {
 
   private JavaFileRenderer() {
   }
 
+  /**
+   * Renders every type in the source file as its own Jodist Java file.
+   *
+   * @param file the source file model
+   * @return an immutable list of Java files, one per type
+   */
   public static List<JavaFile> render(final SourceFile file) {
     final List<JavaFile> files = new ArrayList<>();
 

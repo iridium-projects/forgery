@@ -2,11 +2,21 @@ package cc.asylum.forgery.jodist.render;
 
 import com.io7m.jodist.CodeBlock;
 
+/**
+ * Renders literal values as Jodist code blocks, including escaping for
+ * characters, strings and text blocks.
+ */
 final class Literals {
 
   private Literals() {
   }
 
+  /**
+   * Renders a literal value as a Jodist code block.
+   *
+   * @param value the literal value
+   * @return the rendered code block
+   */
   static CodeBlock of(final Object value) {
     if (value instanceof String string) {
       return CodeBlock.of("$S", string);
@@ -43,6 +53,12 @@ final class Literals {
     return CodeBlock.of("$L", value);
   }
 
+  /**
+   * Renders a text block with its content escaped.
+   *
+   * @param text the text block content
+   * @return the rendered code block
+   */
   static CodeBlock textBlock(final String text) {
     return CodeBlock.of("\"\"\"\n$L\"\"\"", escapeTextBlock(text));
   }

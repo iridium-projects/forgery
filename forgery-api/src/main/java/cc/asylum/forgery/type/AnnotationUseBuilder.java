@@ -6,20 +6,43 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Builder for an {@link AnnotationUse} and its member values.
+ *
+ * <p>Members are kept in insertion order and plain Java values are converted
+ * to their model representation by {@link #member(String, Object)}.
+ */
 public final class AnnotationUseBuilder {
 
   private final TypeRef type;
   private final Map<String, AnnotationUse.AnnotationValue> members = new LinkedHashMap<>();
 
+  /**
+   * Creates a builder for an annotation use of the given type.
+   *
+   * @param type the annotation type reference
+   */
   public AnnotationUseBuilder(final TypeRef type) {
     this.type = type;
   }
 
+  /**
+   * Sets a member value, converting plain Java values into model values.
+   *
+   * @param name the member name
+   * @param value the member value
+   * @return this builder for chaining
+   */
   public AnnotationUseBuilder member(final String name, final Object value) {
     this.members.put(name, toValue(value));
     return this;
   }
 
+  /**
+   * Builds the annotation use from the current members.
+   *
+   * @return an immutable annotation use
+   */
   public AnnotationUse build() {
     return new AnnotationUse(this.type, this.members);
   }

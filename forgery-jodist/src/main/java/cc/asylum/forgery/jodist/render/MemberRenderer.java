@@ -14,11 +14,20 @@ import com.io7m.jodist.TypeName;
 import com.io7m.jodist.TypeVariableName;
 import javax.lang.model.element.Modifier;
 
+/**
+ * Converts model member declarations into Jodist specs.
+ */
 public final class MemberRenderer {
 
   private MemberRenderer() {
   }
 
+  /**
+   * Converts a field declaration to a Jodist field spec.
+   *
+   * @param field the field model
+   * @return the Jodist field spec
+   */
   public static com.io7m.jodist.FieldSpec field(final FieldSpec field) {
     final com.io7m.jodist.FieldSpec.Builder builder = com.io7m.jodist.FieldSpec.builder(
         TypeNames.of(field.type()),
@@ -35,6 +44,12 @@ public final class MemberRenderer {
     return builder.build();
   }
 
+  /**
+   * Converts a method declaration to a Jodist method spec.
+   *
+   * @param method the method model
+   * @return the Jodist method spec
+   */
   public static com.io7m.jodist.MethodSpec method(final MethodSpec method) {
     final com.io7m.jodist.MethodSpec.Builder builder;
     if (method.constructor()) {
@@ -78,6 +93,12 @@ public final class MemberRenderer {
     return builder.build();
   }
 
+  /**
+   * Converts a parameter declaration to a Jodist parameter spec.
+   *
+   * @param parameter the parameter model
+   * @return the Jodist parameter spec
+   */
   public static com.io7m.jodist.ParameterSpec parameter(final ParameterSpec parameter) {
     final com.io7m.jodist.ParameterSpec.Builder builder = com.io7m.jodist.ParameterSpec.builder(
         TypeNames.of(parameter.type()),
@@ -92,6 +113,12 @@ public final class MemberRenderer {
     return builder.build();
   }
 
+  /**
+   * Converts a record component to a Jodist record-component parameter spec.
+   *
+   * @param component the record component model
+   * @return the Jodist parameter spec
+   */
   public static com.io7m.jodist.ParameterSpec recordComponent(final RecordComponentSpec component) {
     final com.io7m.jodist.ParameterSpec.Builder builder = com.io7m.jodist.ParameterSpec.builder(
         TypeNames.of(component.type()),
@@ -106,6 +133,12 @@ public final class MemberRenderer {
     return builder.build();
   }
 
+  /**
+   * Converts an annotation member to a Jodist method spec.
+   *
+   * @param member the annotation member model
+   * @return the Jodist method spec
+   */
   public static com.io7m.jodist.MethodSpec annotationMember(final AnnotationMemberSpec member) {
     final com.io7m.jodist.MethodSpec.Builder builder = com.io7m.jodist.MethodSpec.methodBuilder(member.name())
         .returns(TypeNames.of(member.type()))
@@ -124,6 +157,12 @@ public final class MemberRenderer {
     return builder.build();
   }
 
+  /**
+   * Converts a type variable declaration to a Jodist type variable name.
+   *
+   * @param typeVar the type variable model
+   * @return the Jodist type variable name
+   */
   public static TypeVariableName typeVariable(final TypeVar typeVar) {
     if (typeVar.bounds().isEmpty()) {
       return TypeVariableName.get(typeVar.name());

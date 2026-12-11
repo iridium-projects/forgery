@@ -7,6 +7,23 @@ import java.util.Optional;
 import java.util.Set;
 import javax.lang.model.element.Modifier;
 
+/**
+ * Immutable model of a method, constructor or compact constructor.
+ *
+ * @param name the method name, or {@code <init>} for a constructor
+ * @param returnType the return type
+ * @param modifiers the method modifiers
+ * @param annotations the annotations on the method
+ * @param javadoc the optional Javadoc
+ * @param typeVariables the type variable declarations
+ * @param parameters the parameters
+ * @param thrown the declared exception types
+ * @param body the method body statements
+ * @param defaultValue the optional annotation member default value
+ * @param constructor whether this is a constructor
+ * @param compactConstructor whether this is a compact canonical constructor
+ * @param overrides whether this method overrides a supertype method
+ */
 public record MethodSpec(
     String name,
     TypeRef returnType,
@@ -23,6 +40,9 @@ public record MethodSpec(
     boolean overrides
 ) {
 
+  /**
+   * Creates a method model, validating the name and copying collections.
+   */
   public MethodSpec {
     name = Names.requireMethodName(name, constructor);
     Objects.requireNonNull(returnType, "returnType");
@@ -36,8 +56,16 @@ public record MethodSpec(
     Objects.requireNonNull(defaultValue, "defaultValue");
   }
 
+  /**
+   * Wraps a default value expression for an annotation member.
+   *
+   * @param value the default value expression
+   */
   public record ExprDefault(cc.asylum.forgery.expr.Expr value) {
 
+    /**
+     * Creates a default value wrapper, requiring a non-null expression.
+     */
     public ExprDefault {
       Objects.requireNonNull(value, "value");
     }

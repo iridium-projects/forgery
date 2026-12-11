@@ -27,11 +27,20 @@ import com.io7m.jodist.CodeBlock;
 
 import java.util.List;
 
+/**
+ * Renders statement models as Jodist code blocks.
+ */
 public final class StmtRenderer {
 
   private StmtRenderer() {
   }
 
+  /**
+   * Renders a statement to a Jodist code block.
+   *
+   * @param stmt the statement to render
+   * @return the rendered code block
+   */
   public static CodeBlock render(final Stmt stmt) {
     final Stmt frozen = Stmts.freeze(stmt);
     return switch (frozen) {
