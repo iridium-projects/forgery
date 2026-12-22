@@ -1,17 +1,12 @@
 pluginManagement {
     repositories {
-        maven {
-            url = uri("https://nexus.int.yyuh.de/repository/maven-public")
-        }
-        maven {
-            url = uri("https://nexus.int.yyuh.de/repository/maven-snapshots")
-        }
+        mavenCentral()
         gradlePluginPortal()
     }
 }
 
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "0.10.0"
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
 rootProject.name = "forgery"
