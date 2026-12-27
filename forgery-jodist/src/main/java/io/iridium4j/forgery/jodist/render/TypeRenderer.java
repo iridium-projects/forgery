@@ -39,7 +39,7 @@ public final class TypeRenderer {
       builder.addAnnotation(AnnotationSpecs.of(annotation));
     }
 
-    decl.javadoc().ifPresent(javadoc -> builder.addJavadoc("$L", javadoc.text()));
+    decl.javadoc().ifPresent(javadoc -> builder.addJavadoc("$L", Comments.javadoc(javadoc.text())));
     for (final TypeVar typeVar : decl.typeVariables()) {
       builder.addTypeVariable(MemberRenderer.typeVariable(typeVar));
     }
@@ -97,7 +97,7 @@ public final class TypeRenderer {
   }
 
   private static void addEnumConstant(final TypeSpec.Builder builder, final EnumConstantSpec constant) {
-    if (constant.arguments().isEmpty() && constant.anonymousBody().isEmpty()) {
+    if (constant.arguments().isEmpty() && constant.anonymousBody().isEmpty() && constant.javadoc().isEmpty()) {
       builder.addEnumConstant(constant.name());
       return;
     }
@@ -122,7 +122,7 @@ public final class TypeRenderer {
       }
     });
 
-    constant.javadoc().ifPresent(javadoc -> anonymous.addJavadoc("$L", javadoc.text()));
+    constant.javadoc().ifPresent(javadoc -> anonymous.addJavadoc("$L", Comments.javadoc(javadoc.text())));
     builder.addEnumConstant(constant.name(), anonymous.build());
   }
 

@@ -29,7 +29,7 @@ public final class JavaFileRenderer {
 
     for (final TypeDecl type : file.types()) {
       final JavaFile.Builder builder = JavaFile.builder(file.packageName(), TypeRenderer.render(type));
-      file.fileComment().ifPresent(comment -> builder.addFileComment("$L", comment.text()));
+      file.fileComment().ifPresent(comment -> builder.addFileComment("$L", Comments.fileComment(comment.text())));
 
       if (file.skipJavaLangImports()) {
         builder.skipJavaLangImports(true);

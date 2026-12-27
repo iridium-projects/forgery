@@ -39,7 +39,7 @@ public final class MemberRenderer {
       builder.addAnnotation(AnnotationSpecs.of(annotation));
     }
 
-    field.javadoc().ifPresent(javadoc -> builder.addJavadoc("$L", javadoc.text()));
+    field.javadoc().ifPresent(javadoc -> builder.addJavadoc("$L", Comments.javadoc(javadoc.text())));
     field.initializer().ifPresent(init -> builder.initializer(ExprRenderer.render(init)));
     return builder.build();
   }
@@ -68,7 +68,7 @@ public final class MemberRenderer {
       builder.addAnnotation(Override.class);
     }
 
-    method.javadoc().ifPresent(javadoc -> builder.addJavadoc("$L", javadoc.text()));
+    method.javadoc().ifPresent(javadoc -> builder.addJavadoc("$L", Comments.javadoc(javadoc.text())));
     for (final TypeVar typeVar : method.typeVariables()) {
       builder.addTypeVariable(typeVariable(typeVar));
     }
@@ -129,7 +129,7 @@ public final class MemberRenderer {
       builder.addAnnotation(AnnotationSpecs.of(annotation));
     }
 
-    component.javadoc().ifPresent(javadoc -> builder.addJavadoc("$L", javadoc.text()));
+    component.javadoc().ifPresent(javadoc -> builder.addJavadoc("$L", Comments.javadoc(javadoc.text())));
     return builder.build();
   }
 
@@ -152,7 +152,7 @@ public final class MemberRenderer {
       builder.addAnnotation(AnnotationSpecs.of(annotation));
     }
 
-    member.javadoc().ifPresent(javadoc -> builder.addJavadoc("$L", javadoc.text()));
+    member.javadoc().ifPresent(javadoc -> builder.addJavadoc("$L", Comments.javadoc(javadoc.text())));
     member.defaultValue().ifPresent(value -> builder.defaultValue(ExprRenderer.render(value)));
     return builder.build();
   }
