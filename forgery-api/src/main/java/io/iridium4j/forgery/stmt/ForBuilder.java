@@ -40,6 +40,11 @@ public final class ForBuilder {
     return this;
   }
 
+  /**
+   * Builds the configured {@code for} statement.
+   *
+   * @return the constructed {@link ForStmt}
+   */
   ForStmt build() {
     return new ForStmt(this.init, this.condition, this.update, this.body);
   }

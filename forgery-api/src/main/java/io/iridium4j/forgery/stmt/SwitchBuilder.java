@@ -16,6 +16,11 @@ public final class SwitchBuilder {
   private final Expr selector;
   private final List<SwitchCase> cases = new ArrayList<>();
 
+  /**
+   * Creates a builder for a switch over the given selector expression.
+   *
+   * @param selector the switch selector expression
+   */
   SwitchBuilder(final Expr selector) {
     this.selector = selector;
   }
@@ -56,6 +61,11 @@ public final class SwitchBuilder {
     return this;
   }
 
+  /**
+   * Builds a switch statement from the configured cases.
+   *
+   * @return the constructed {@link SwitchStmt}
+   */
   SwitchStmt buildStmt() {
     return new SwitchStmt(this.selector, this.cases);
   }

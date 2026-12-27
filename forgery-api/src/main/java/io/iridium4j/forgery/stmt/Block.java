@@ -191,6 +191,12 @@ public final class Block {
     this.statements.add(stmt);
   }
 
+  /**
+   * Creates a new block, populates it using the given consumer, and returns it.
+   *
+   * @param consumer callback that populates the block
+   * @return the populated block
+   */
   static Block consume(final Consumer<Block> consumer) {
     final Block block = new Block();
     consumer.accept(block);

@@ -42,6 +42,13 @@ public record PrimitiveRef(String name) implements TypeRef {
     }
   }
 
+  /**
+   * Returns the primitive type reference matching the given primitive class.
+   *
+   * @param type the primitive {@link Class} literal
+   * @return the corresponding {@link PrimitiveRef}
+   * @throws IllegalArgumentException if {@code type} is not a Java primitive class
+   */
   static PrimitiveRef of(final Class<?> type) {
     if (type == void.class) {
       return VOID;

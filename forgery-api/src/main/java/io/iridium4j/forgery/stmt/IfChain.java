@@ -21,6 +21,14 @@ public final class IfChain {
   private final List<IfStmt.ElseIf> elseIfs = new ArrayList<>();
   private List<Stmt> elseBranch = List.of();
 
+  /**
+   * Creates a chain tracking an {@code if} statement in the enclosing statement list.
+   *
+   * @param statements the enclosing mutable statement list
+   * @param index      the index of the {@code if} statement to rewrite in place
+   * @param condition  the initial branch condition
+   * @param thenBranch the statements of the {@code then} branch
+   */
   IfChain(
       final List<Stmt> statements,
       final int index,

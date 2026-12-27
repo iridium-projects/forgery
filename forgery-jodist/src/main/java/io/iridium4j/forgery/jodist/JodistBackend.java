@@ -61,7 +61,7 @@ public final class JodistBackend implements JavaSourceBackend {
    * @throws IOException if writing to the appendable fails
    */
   @Override
-  public void write(final SourceFile file, final Appendable out) throws IOException {
+  public void write(final SourceFile file, final  Appendable out) throws IOException {
     Objects.requireNonNull(out, "out");
     out.append(this.render(file));
   }

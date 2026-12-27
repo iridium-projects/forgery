@@ -70,6 +70,12 @@ public final class StmtRenderer {
     };
   }
 
+  /**
+   * Renders a switch expression to a Jodist code block.
+   *
+   * @param switchExpr the switch expression to render
+   * @return the rendered code block
+   */
   static CodeBlock switchExpr(final SwitchExpr switchExpr) {
     final CodeBlock.Builder builder = CodeBlock.builder()
       .add("switch ($L) {\n", ExprRenderer.render(switchExpr.selector()))

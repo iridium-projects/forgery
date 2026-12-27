@@ -91,6 +91,12 @@ public final class ExprRenderer {
     return builder.add(")").build();
   }
 
+  /**
+   * Appends a comma-separated sequence of rendered argument expressions to the given builder.
+   *
+   * @param builder   the target code block builder
+   * @param arguments the argument expressions to render
+   */
   static void args(final CodeBlock.Builder builder, final List<Expr> arguments) {
     for (int i = 0; i < arguments.size(); i++) {
       if (i > 0) {

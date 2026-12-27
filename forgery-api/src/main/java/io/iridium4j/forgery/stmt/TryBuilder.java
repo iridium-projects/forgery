@@ -50,6 +50,11 @@ public final class TryBuilder {
     return this;
   }
 
+  /**
+   * Builds the configured {@code try} statement.
+   *
+   * @return the constructed {@link TryStmt}
+   */
   TryStmt build() {
     return new TryStmt(this.resources, this.body, this.catches, this.finallyBody);
   }
