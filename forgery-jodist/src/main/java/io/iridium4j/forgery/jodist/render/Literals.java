@@ -82,6 +82,50 @@ final class Literals {
   }
 
   private static String escapeTextBlock(final String text) {
-    return text.replace("\\", "\\\\").replace("\"\"\"", "\\\"\"\"");
+    final int len = text.length();
+    final StringBuilder out = new StringBuilder(len);
+
+    for (int i = 0; i < len; i++) {
+      final char ch = text.charAt(i);
+      switch (ch) {
+        case '\\' -> out.append("\\\\");
+        case '\r' -> out.append("\\r");
+        case '\t' -> out.append("\\t");
+        case '\b' -> out.append("\\b");
+        case '\f' -> out.append("\\f");
+        case '\n' -> out.append('\n');
+        case '"' -> {
+          final char next1 = i + 1 < len ? text.charAt(i + 1) : '"';
+          final char next2 = i + 2 < len ? text.charAt(i + 2) : '"';
+          if (next1 == '"' && next2 == '"') {
+            out.append("\\\"");
+          } else {
+            out.append('"');
+          }
+        }
+        case ' ' -> {
+          final boolean atLineStart = i == 0 || text.charAt(i - 1) == '\n';
+          final boolean atLineEnd = i + 1 == len || text.charAt(i + 1) == '\n';
+          if (atLineStart || atLineEnd) {
+            out.append("\\s");
+          } else {
+            out.append(' ');
+          }
+        }
+        default -> {
+          if (ch < 0x20 || ch == 0x7f) {
+            if (Character.isWhitespace(ch)) {
+              out.append(String.format("\\%03o", (int) ch));
+            } else {
+              out.append(String.format("\\u%04x", (int) ch));
+            }
+          } else {
+            out.append(ch);
+          }
+        }
+      }
+    }
+
+    return out.toString();
   }
 }
