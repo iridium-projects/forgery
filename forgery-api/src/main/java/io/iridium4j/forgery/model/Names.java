@@ -11,14 +11,17 @@ import java.util.Set;
  */
 public final class Names {
 
-  private static final Set<String> KEYWORDS = Set.of(
-      "abstract", "assert", "boolean", "break", "byte", "case", "catch", "char", "class", "const",
-      "continue", "default", "do", "double", "else", "enum", "extends", "final", "finally", "float",
-      "for", "goto", "if", "implements", "import", "instanceof", "int", "interface", "long", "native",
-      "new", "package", "private", "protected", "public", "return", "short", "static", "strictfp",
-      "super", "switch", "synchronized", "this", "throw", "throws", "transient", "try", "void",
-      "volatile", "while", "true", "false", "null", "_", "var", "yield", "record", "sealed", "permits",
-      "when"
+  private static final Set<String> RESERVED_KEYWORDS = Set.of(
+    "abstract", "assert", "boolean", "break", "byte", "case", "catch", "char", "class", "const",
+    "continue", "default", "do", "double", "else", "enum", "extends", "final", "finally", "float",
+    "for", "goto", "if", "implements", "import", "instanceof", "int", "interface", "long", "native",
+    "new", "package", "private", "protected", "public", "return", "short", "static", "strictfp",
+    "super", "switch", "synchronized", "this", "throw", "throws", "transient", "try", "void",
+    "volatile", "while", "_", "true", "false", "null"
+  );
+
+  private static final Set<String> RESTRICTED_TYPE_IDENTIFIERS = Set.of(
+    "var", "yield", "record", "sealed", "permits"
   );
 
   private Names() {
@@ -34,8 +37,26 @@ public final class Names {
    */
   public static String requireIdentifier(final String name) {
     Objects.requireNonNull(name, "name");
-    if (!isIdentifier(name) || KEYWORDS.contains(name)) {
+    if (!isIdentifier(name) || RESERVED_KEYWORDS.contains(name)) {
       throw new IllegalArgumentException("invalid Java identifier: " + name);
+    }
+    return name;
+  }
+
+  /**
+   * Validates and returns a Java type identifier.
+   *
+   * <p>Rejects reserved keywords as well as Java's restricted type identifiers
+   * ({@code var}, {@code yield}, {@code record}, {@code sealed}, {@code permits}).
+   *
+   * @param name the candidate type name
+   * @return the validated type name
+   * @throws IllegalArgumentException if the name is not a valid type identifier
+   */
+  public static String requireTypeIdentifier(final String name) {
+    requireIdentifier(name);
+    if (RESTRICTED_TYPE_IDENTIFIERS.contains(name)) {
+      throw new IllegalArgumentException("invalid Java type identifier: " + name);
     }
     return name;
   }

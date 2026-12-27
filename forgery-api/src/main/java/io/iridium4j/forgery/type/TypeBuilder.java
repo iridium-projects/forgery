@@ -62,7 +62,7 @@ public abstract class TypeBuilder<This extends TypeBuilder<This>> extends Elemen
    */
   protected TypeBuilder(final TypeKind kind, final String name) {
     this.kind = kind;
-    this.name = Names.requireIdentifier(name);
+    this.name = Names.requireTypeIdentifier(name);
   }
 
   /**

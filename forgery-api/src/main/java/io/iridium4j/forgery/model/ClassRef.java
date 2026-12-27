@@ -28,7 +28,7 @@ public record ClassRef(String packageName, List<String> simpleNames) implements 
       throw new IllegalArgumentException("simpleNames must not be empty");
     }
     for (final String simpleName : simpleNames) {
-      Names.requireIdentifier(simpleName);
+      Names.requireTypeIdentifier(simpleName);
     }
   }
 
@@ -112,7 +112,7 @@ public record ClassRef(String packageName, List<String> simpleNames) implements 
    * @return a new class reference for the nested type
    */
   public ClassRef nested(final String name) {
-    Names.requireIdentifier(name);
+    Names.requireTypeIdentifier(name);
     final List<String> names = new ArrayList<>(this.simpleNames);
     names.add(name);
     return new ClassRef(this.packageName, names);

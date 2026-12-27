@@ -27,3 +27,7 @@ and this project uses **Feature-driven Calendar Versioning** (`YY.RELEASE.PATCH`
 ### Fixed
 
 ### Security
+
+- Escaped backslashes and `*/` comment terminators in rendered Javadoc and file comments (including plain enum constant Javadoc) to prevent Unicode-escape and block-comment breakout code injection.
+- Hardened Java text block rendering against 4+ consecutive quotes, trailing quotes, carriage returns, incidental and trailing whitespace stripping, and ASCII control characters per JLS §3.10.6.
+- Separated reserved keywords from restricted type identifiers (`var`, `yield`, `record`, `sealed`, `permits`) in `Names` so Java contextual keywords are accepted in package names and non-type identifiers while restricted type names remain rejected.

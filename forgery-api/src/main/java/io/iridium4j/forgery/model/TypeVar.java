@@ -15,7 +15,7 @@ public record TypeVar(String name, List<TypeRef> bounds) {
    * Creates a type variable, validating the name and copying the bounds.
    */
   public TypeVar {
-    name = Names.requireIdentifier(name);
+    name = Names.requireTypeIdentifier(name);
     bounds = List.copyOf(Objects.requireNonNull(bounds, "bounds"));
   }
 

@@ -16,7 +16,7 @@ public record TypeVarRef(String name, List<TypeRef> bounds) implements TypeRef {
    * bounds.
    */
   public TypeVarRef {
-    name = Names.requireIdentifier(name);
+    name = Names.requireTypeIdentifier(name);
     bounds = List.copyOf(Objects.requireNonNull(bounds, "bounds"));
   }
 

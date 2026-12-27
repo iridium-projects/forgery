@@ -53,7 +53,7 @@ public record TypeDecl(
    */
   public TypeDecl {
     Objects.requireNonNull(kind, "kind");
-    name = Names.requireIdentifier(name);
+    name = Names.requireTypeIdentifier(name);
     modifiers = Set.copyOf(Objects.requireNonNull(modifiers, "modifiers"));
     annotations = List.copyOf(Objects.requireNonNull(annotations, "annotations"));
     Objects.requireNonNull(javadoc, "javadoc");
