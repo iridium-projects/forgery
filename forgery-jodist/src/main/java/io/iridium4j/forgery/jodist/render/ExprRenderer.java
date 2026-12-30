@@ -21,6 +21,7 @@ import io.iridium4j.forgery.expr.StaticFieldExpr;
 import io.iridium4j.forgery.expr.StringConcatExpr;
 import io.iridium4j.forgery.expr.SuperExpr;
 import io.iridium4j.forgery.expr.SwitchExpr;
+import io.iridium4j.forgery.expr.TemplateExpr;
 import io.iridium4j.forgery.expr.TernaryExpr;
 import io.iridium4j.forgery.expr.ThisExpr;
 import io.iridium4j.forgery.expr.UnaryExpr;
@@ -73,7 +74,30 @@ public final class ExprRenderer {
       case LocalExpr local -> CodeBlock.of("$L", local.name());
       case ParamExpr param -> CodeBlock.of("$L", param.name());
       case StringConcatExpr concat -> CodeBlock.of("($L + $L)", render(concat.left()), render(concat.right()));
+      case TemplateExpr template -> template(template);
     };
+  }
+
+  private static CodeBlock template(final TemplateExpr template) {
+    final CodeBlock.Builder builder = CodeBlock.builder();
+    for (final TemplateExpr.Part part : template.parts()) {
+      switch (part) {
+        case TemplateExpr.Text text -> builder.add("$L", text.value());
+        case TemplateExpr.TypeArg typeArg -> builder.add("$T", TypeNames.of(typeArg.type()));
+        case TemplateExpr.StringArg stringArg -> {
+          if (stringArg.value() == null) {
+            builder.add("null");
+          } else {
+            builder.add(Literals.of(stringArg.value()));
+          }
+        }
+        case TemplateExpr.NameArg nameArg -> builder.add("$L", nameArg.name());
+        case TemplateExpr.ExprArg exprArg -> builder.add(render(exprArg.expr()));
+        case TemplateExpr.ScalarArg scalarArg -> builder.add(Literals.of(scalarArg.value()));
+        case TemplateExpr.RawArg rawArg -> builder.add("$L", rawArg.token());
+      }
+    }
+    return builder.build();
   }
 
   private static CodeBlock literal(final LiteralExpr literal) {

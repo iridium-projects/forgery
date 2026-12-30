@@ -15,7 +15,7 @@ import java.util.List;
 public sealed interface Expr
   permits LiteralExpr, NullExpr, ThisExpr, SuperExpr, ClassLitExpr, FieldExpr, StaticFieldExpr, ArrayGetExpr,
   InvokeExpr, InvokeStaticExpr, NewExpr, NewArrayExpr, CastExpr, InstanceOfExpr, LambdaExpr, MethodRefExpr,
-  SwitchExpr, TernaryExpr, BinaryExpr, UnaryExpr, LocalExpr, ParamExpr, StringConcatExpr {
+  SwitchExpr, TernaryExpr, BinaryExpr, UnaryExpr, LocalExpr, ParamExpr, StringConcatExpr, TemplateExpr {
 
   /** Creates a boolean literal. */
   static Expr lit(final boolean value) {
@@ -135,6 +135,11 @@ public sealed interface Expr
   /** Creates a method reference of the form {@code receiver::name}. */
   static Expr methodRef(final Expr receiver, final String name) {
     return new MethodRefExpr(receiver, null, name);
+  }
+
+  /** Creates a parameterized code template expression ({@code $T}, {@code $S}, {@code $N}, {@code $L}, {@code $$}). */
+  static Expr template(final String format, final Object... args) {
+    return TemplateExpr.of(format, args);
   }
 
   /** Accesses the named field on this expression. */

@@ -61,6 +61,11 @@ public final class Block {
     this.statements.add(new ExprStmt(expression));
   }
 
+  /** Appends a parameterized code template expression as a statement. */
+  public void template(final String format, final Object... args) {
+    this.expr(Expr.template(format, args));
+  }
+
   /** Appends a method invocation statement on {@code receiver}. */
   public void invoke(final Expr receiver, final String name, final Expr... args) {
     this.expr(receiver.invoke(name, args));
